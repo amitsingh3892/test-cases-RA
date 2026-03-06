@@ -1,0 +1,16 @@
+{
+  "name": "advisory-portal-e2e",
+  "version": "1.0.0",
+  "description": "Playwright E2E tests for Advisory Portal - Create & Manage Recommendations",
+  "scripts": {
+    "test": "playwright test",
+    "test:create": "playwright test create-recommendations",
+    "test:manage": "playwright test manage-recommendations",
+    "test:cross": "playwright test cross-flow",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

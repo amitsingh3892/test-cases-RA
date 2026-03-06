@@ -1,0 +1,8 @@
+node_modules/
+playwright-report/
+playwright/.auth/
+test-results/
+TEST_REPORT.md
+*.log
+.env
+.DS_Store
