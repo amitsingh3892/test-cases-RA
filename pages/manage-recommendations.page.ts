@@ -39,4 +39,17 @@ export class ManageRecommendationsPage {
   get filterDropdown() {
     return this.page.getByRole('combobox').or(this.page.locator('select')).first();
   }
+
+  /** Manage recommendations: Open tab (default) - active recommendations */
+  get openTab() {
+    return this.page.getByRole('tab', { name: /open/i }).or(this.page.getByText(/open/i).first());
+  }
+  /** Closed tab - achieved/SL hit/manually exited */
+  get closedTab() {
+    return this.page.getByRole('tab', { name: /closed/i }).or(this.page.getByText(/closed/i).first());
+  }
+  /** Instant exit / Exit trade action for open recommendation */
+  get instantExitButton() {
+    return this.page.getByRole('button', { name: /instant exit|exit trade|close trade/i }).first();
+  }
 }

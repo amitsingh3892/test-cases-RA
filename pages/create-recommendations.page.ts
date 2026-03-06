@@ -84,6 +84,40 @@ export class CreateRecommendationsPage {
     return this.page.getByText(/\d+\/500 characters/i).first();
   }
 
+  /** Current price - non-editable (requirement: show LTP on stock/option selection) */
+  get currentPriceInput() {
+    return this.page.getByLabel(/current price/i).first().or(this.page.locator('input[readonly]').first());
+  }
+
+  /** Options: Index selection (NIFTY default, SENSEX, BANKNIFTY) */
+  get optionIndexNifty() {
+    return this.page.getByRole('radio', { name: /nifty/i }).or(this.page.getByText(/NIFTY/i).first());
+  }
+  get optionIndexSensex() {
+    return this.page.getByRole('radio', { name: /sensex/i }).or(this.page.getByText(/SENSEX/i).first());
+  }
+  get optionIndexBankNifty() {
+    return this.page.getByRole('radio', { name: /banknifty/i }).or(this.page.getByText(/BANKNIFTY/i).first());
+  }
+  get optionChainLink() {
+    return this.page.getByRole('link', { name: /option chain/i }).or(this.page.getByText(/option chain/i));
+  }
+  /** Price per lot (Options) */
+  get pricePerLotLabel() {
+    return this.page.getByText(/price per lot|per lot/i).first();
+  }
+
+  /** Confirmation dialog before publish (requirement: confirm box with all input values) */
+  get confirmationDialog() {
+    return this.page.getByRole('dialog').or(this.page.locator('[role="alertdialog"]')).or(this.page.getByText(/confirm|review|publish/i).first());
+  }
+  get confirmButton() {
+    return this.page.getByRole('button', { name: /confirm|yes|publish/i }).first();
+  }
+  get cancelDialogButton() {
+    return this.page.getByRole('button', { name: /cancel|no/i }).first();
+  }
+
   async fillEntryRange(from: number, to: number) {
     const inputs = this.page.locator('input[type="number"]');
     await inputs.nth(0).fill(String(from));

@@ -58,12 +58,13 @@ The repo includes a `Jenkinsfile` that:
 | Artifact | Description |
 |----------|-------------|
 | `TEST_REPORT.md` | **Share with team** – Summary: total tests, passed, failed, skipped, duration, failed test list, and known application issues count. |
+| `TEST_CASES_SUMMARY.md` | **Total automated test cases (56)** and breakdown by module. |
 | `playwright-report/` | HTML report – Open `index.html` in browser for detailed results. |
-| `test-results/` | JUnit XML, screenshots, traces, videos (on failure). |
+| `test-results/` | **TestNG XML** (`testng-results.xml`), screenshots, traces, videos (on failure). |
 
-### JUnit
+### TestNG results
 
-- **test-results/junit.xml** is published as JUnit so Jenkins shows **Test Result** trend (e.g. “X tests, Y failures”).
+- **test-results/testng-results.xml** is generated in TestNG XML format. The Jenkins **TestNG Results** plugin is used via the `testNG` step so Jenkins shows the TestNG trend (passed/failed/skipped). Install the [TestNG Plugin](https://plugins.jenkins.io/testng-plugin/) if the step is not available.
 
 ## Setup in Jenkins
 

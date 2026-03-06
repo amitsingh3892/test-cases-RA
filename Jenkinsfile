@@ -31,10 +31,12 @@ pipeline {
       }
       post {
         always {
-          junit allowEmptyResults: true, testResults: 'test-results/junit.xml'
+          testNG reportFilenamePattern: '**/testng-results.xml'
           archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
           archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
           archiveArtifacts artifacts: 'TEST_REPORT.md', allowEmptyArchive: true
+          archiveArtifacts artifacts: 'TEST_CASES_SUMMARY.md', allowEmptyArchive: true
+          archiveArtifacts artifacts: 'test-report.csv', allowEmptyArchive: true
         }
       }
     }

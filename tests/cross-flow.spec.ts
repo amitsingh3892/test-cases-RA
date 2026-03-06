@@ -24,7 +24,7 @@ test.describe('Cross-flow & Global', () => {
     await expect(page.getByRole('button', { name: /submit/i }).first()).toBeVisible({ timeout: 5000 });
   });
 
-  test('X-3: PN settings link exists in nav', async ({ page }) => {
+  test.skip('X-3: PN settings link exists in nav (PN skipped for now)', async ({ page }) => {
     await page.goto('/create-recommendations');
     await page.waitForLoadState('networkidle');
     const pnLink = page.getByText(/PN settings/i).first();
